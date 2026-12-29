@@ -12,7 +12,7 @@ import {
   addStudent,
   updateStudent as updateStudentAPI,
   deleteStudent as deleteStudentAPI
-} from "./services/studentService";
+} from "./services/StudentService";
 
 function App() {
   const [name, setName] = useState("");
