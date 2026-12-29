@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_URL = "http://localhost:8080/api/students";
+const API_URL = "https://student-management-backend-production-f9bca121.up.railway.app/api/students";
 
 export const getStudents = () => {
     return axios.get(API_URL);
