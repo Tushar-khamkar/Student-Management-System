@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #12262b;
+  --color-pine: #0f3a37;
+  --color-brand: #0e7263;
+  --color-brand-dark: #0a574c;
+  --color-mint: #e3f3ee;
+  --color-gold: #e9a93c;
+  --color-rose: #c2413b;
+  --color-mist: #f2f6f4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--color-mist);
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dfe9e5;
+  border-radius: 18px;
+}
+
+.lift { transition: transform .2s ease, box-shadow .2s ease; }
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgb(15 58 55 / .12);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgb(15 58 55 / .18);
+}
+.btn:active:not(:disabled) { transform: scale(.97); }
+
+.pop { animation: pop .3s ease both; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.bar { animation: grow .7s ease both; transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
